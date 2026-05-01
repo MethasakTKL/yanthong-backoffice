@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Thai } from "next/font/google";
 import AppThemeProvider from "./AppThemeProvider";
-import Sidebar from "./Sidebar";
+import Sidebar from "./components/Sidebar";
 import "./globals.css";
 
 const notoSansThai = Noto_Sans_Thai({

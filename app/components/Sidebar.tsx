@@ -28,12 +28,12 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import { layoutStyles, sidebarStyles } from "./designSystem";
+import { systemThemes } from "../designSystem";
 
 const saleMenuItems = [
   {
     icon: RequestQuoteOutlinedIcon,
-    label: "ใบสั่งซื้อ",
+    label: "ใบคำสั่งซื้อ",
     href: "/sale-report/sale-1",
   },
   {
@@ -100,32 +100,89 @@ export default function Sidebar({
   };
 
   if (pathname === "/login") {
-    return <Box sx={layoutStyles.blankPage}>{children}</Box>;
+    return (
+      <Box
+        sx={{
+          bgcolor: systemThemes.colors.background,
+          minHeight: "100vh",
+        }}
+      >
+        {children}
+      </Box>
+    );
   }
 
   return (
-    <Box sx={layoutStyles.appShell}>
+    <Box
+      sx={{
+        bgcolor: systemThemes.colors.background,
+        display: "flex",
+        height: "100vh",
+        overflow: "hidden",
+      }}
+    >
       <Drawer
         variant="permanent"
-        sx={isCollapsed ? sidebarStyles.drawerCollapsed : sidebarStyles.drawer}
+        sx={{
+          flexShrink: 0,
+          transition: "width 200ms ease",
+          width: isCollapsed
+            ? systemThemes.layout.collapsedDrawerWidth
+            : systemThemes.layout.drawerWidth,
+          "& .MuiDrawer-paper": {
+            bgcolor: systemThemes.colors.primaryDark,
+            boxSizing: "border-box",
+            color: systemThemes.colors.text.inverse,
+            display: "flex",
+            flexDirection: "column",
+            height: "100vh",
+            overflow: "visible",
+            position: "sticky",
+            top: 0,
+            transition: "width 200ms ease",
+            width: isCollapsed
+              ? systemThemes.layout.collapsedDrawerWidth
+              : systemThemes.layout.drawerWidth,
+          },
+        }}
       >
         <Toolbar
           sx={[
-            sidebarStyles.toolbar,
-            isCollapsed && sidebarStyles.toolbarCollapsed,
+            {
+              gap: 1,
+              justifyContent: "flex-start",
+              px: 2,
+            },
+            isCollapsed && {
+              justifyContent: "center",
+              px: 1,
+            },
           ]}
         >
-          <Box sx={sidebarStyles.brand}>
+          <Box
+            sx={{
+              alignItems: "center",
+              display: "flex",
+              gap: 1,
+              minWidth: 0,
+            }}
+          >
             <Box
               component="img"
               src="/image/icon.jpg"
               alt="YANTHONG logo"
-              sx={sidebarStyles.brandLogo}
+              sx={{
+                borderRadius: 1,
+                flexShrink: 0,
+                height: 32,
+                objectFit: "cover",
+                width: 32,
+              }}
             />
             <Typography
               variant="body1"
               noWrap
-              sx={isCollapsed ? sidebarStyles.brandNameCollapsed : undefined}
+              sx={isCollapsed ? { display: "none" } : undefined}
             >
               YANTHONG
             </Typography>
@@ -137,13 +194,30 @@ export default function Sidebar({
             aria-label={isCollapsed ? "ขยาย sidebar" : "ย่อ sidebar"}
             onClick={() => setIsCollapsed((current) => !current)}
             size="small"
-            sx={sidebarStyles.toggleButton}
+            sx={{
+              bgcolor: systemThemes.colors.surfaceMuted,
+              border: `1px solid ${systemThemes.colors.border}`,
+              color: systemThemes.colors.primary,
+              height: 28,
+              position: "absolute",
+              right: -14,
+              top: 24,
+              width: 28,
+              zIndex: 2,
+              "& .MuiSvgIcon-root": {
+                fontSize: 18,
+              },
+              "&:hover": {
+                bgcolor: systemThemes.colors.background,
+                borderColor: systemThemes.colors.primary,
+              },
+            }}
           >
             {isCollapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
           </IconButton>
         </Tooltip>
 
-        <List sx={sidebarStyles.navList}>
+        <List sx={{ flexGrow: 1 }}>
           {navigationItems.map((item) => {
             const Icon = item.icon;
 
@@ -159,11 +233,36 @@ export default function Sidebar({
                     href={item.href}
                     selected={pathname === item.href}
                     sx={[
-                      sidebarStyles.navItem,
-                      isCollapsed && sidebarStyles.navItemCollapsed,
+                      {
+                        borderRadius: systemThemes.radius.sm,
+                        color: systemThemes.colors.text.inverse,
+                        mb: 0.5,
+                        mx: 1,
+                        "&.Mui-selected": {
+                          bgcolor: systemThemes.colors.primary,
+                        },
+                        "&.Mui-selected:hover": {
+                          bgcolor: systemThemes.colors.primary,
+                        },
+                        "&:hover": {
+                          bgcolor: systemThemes.colors.sidebarHover,
+                        },
+                      },
+                      isCollapsed && {
+                        justifyContent: "center",
+                        px: 1,
+                      },
                     ]}
                   >
-                    <ListItemIcon sx={sidebarStyles.navIcon}>
+                    <ListItemIcon
+                      sx={{
+                        color: systemThemes.colors.text.inverse,
+                        fontSize: 13,
+                        fontWeight: 700,
+                        justifyContent: "center",
+                        minWidth: 32,
+                      }}
+                    >
                       <Icon fontSize="small" />
                     </ListItemIcon>
                     {!isCollapsed && <ListItemText primary={item.label} />}
@@ -192,11 +291,36 @@ export default function Sidebar({
                     }}
                     aria-expanded={!isCollapsed && isGroupOpen}
                     sx={[
-                      sidebarStyles.navItem,
-                      isCollapsed && sidebarStyles.navItemCollapsed,
+                      {
+                        borderRadius: systemThemes.radius.sm,
+                        color: systemThemes.colors.text.inverse,
+                        mb: 0.5,
+                        mx: 1,
+                        "&.Mui-selected": {
+                          bgcolor: systemThemes.colors.primary,
+                        },
+                        "&.Mui-selected:hover": {
+                          bgcolor: systemThemes.colors.primary,
+                        },
+                        "&:hover": {
+                          bgcolor: systemThemes.colors.sidebarHover,
+                        },
+                      },
+                      isCollapsed && {
+                        justifyContent: "center",
+                        px: 1,
+                      },
                     ]}
                   >
-                    <ListItemIcon sx={sidebarStyles.navIcon}>
+                    <ListItemIcon
+                      sx={{
+                        color: systemThemes.colors.text.inverse,
+                        fontSize: 13,
+                        fontWeight: 700,
+                        justifyContent: "center",
+                        minWidth: 32,
+                      }}
+                    >
                       <Icon fontSize="small" />
                     </ListItemIcon>
                     {!isCollapsed && (
@@ -223,9 +347,32 @@ export default function Sidebar({
                           component={Link}
                           href={child.href}
                           selected={pathname === child.href}
-                          sx={sidebarStyles.subNavItem}
+                          sx={{
+                            borderRadius: systemThemes.radius.sm,
+                            color: systemThemes.colors.text.inverse,
+                            mb: 0.5,
+                            mx: 1,
+                            pl: 4,
+                            "&.Mui-selected": {
+                              bgcolor: systemThemes.colors.primary,
+                            },
+                            "&.Mui-selected:hover": {
+                              bgcolor: systemThemes.colors.primary,
+                            },
+                            "&:hover": {
+                              bgcolor: systemThemes.colors.sidebarHover,
+                            },
+                          }}
                         >
-                          <ListItemIcon sx={sidebarStyles.navIcon}>
+                          <ListItemIcon
+                            sx={{
+                              color: systemThemes.colors.text.inverse,
+                              fontSize: 13,
+                              fontWeight: 700,
+                              justifyContent: "center",
+                              minWidth: 32,
+                            }}
+                          >
                             <ChildIcon fontSize="small" />
                           </ListItemIcon>
                           <ListItemText primary={child.label} />
@@ -243,12 +390,40 @@ export default function Sidebar({
           component="button"
           onClick={(event) => setUserMenuAnchor(event.currentTarget)}
           sx={[
-            sidebarStyles.userButton,
-            isCollapsed && sidebarStyles.userButtonCollapsed,
+            {
+              alignItems: "center",
+              background: "transparent",
+              border: 0,
+              borderRadius: systemThemes.radius.sm,
+              color: systemThemes.colors.text.inverse,
+              cursor: "pointer",
+              display: "flex",
+              gap: 1.25,
+              m: 1,
+              p: 1.25,
+              textAlign: "left",
+              width: "auto",
+              "&:hover": {
+                bgcolor: systemThemes.colors.sidebarHover,
+              },
+            },
+            isCollapsed && {
+              justifyContent: "center",
+              p: 1,
+            },
           ]}
           type="button"
         >
-          <Avatar sx={sidebarStyles.userAvatar}>{loggedInUser.initials}</Avatar>
+          <Avatar
+            sx={{
+              bgcolor: systemThemes.colors.primary,
+              color: systemThemes.colors.text.inverse,
+              height: 36,
+              width: 36,
+            }}
+          >
+            {loggedInUser.initials}
+          </Avatar>
           <Box sx={{ display: isCollapsed ? "none" : "block", minWidth: 0 }}>
             <Typography noWrap sx={{ fontSize: 14, fontWeight: 600 }}>
               {loggedInUser.name}
@@ -267,7 +442,9 @@ export default function Sidebar({
           transformOrigin={{ vertical: "bottom", horizontal: "center" }}
           slotProps={{
             paper: {
-              sx: sidebarStyles.userMenuPaper,
+              sx: {
+                minWidth: 180,
+              },
             },
           }}
         >
@@ -297,7 +474,14 @@ export default function Sidebar({
 
       <Box
         component="main"
-        sx={layoutStyles.main}
+        sx={{
+          bgcolor: systemThemes.colors.background,
+          color: "text.primary",
+          flexGrow: 1,
+          height: "100vh",
+          overflow: "auto",
+          p: systemThemes.layout.mainPadding,
+        }}
       >
         {children}
       </Box>

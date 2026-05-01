@@ -10,7 +10,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { loginStyles } from "../designSystem";
+import { systemThemes } from "../designSystem";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -18,8 +18,28 @@ export default function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false);
 
   return (
-    <Box sx={loginStyles.page}>
-      <Paper component="section" variant="outlined" sx={loginStyles.card}>
+    <Box
+      sx={{
+        alignItems: "center",
+        bgcolor: systemThemes.colors.surfaceMuted,
+        display: "flex",
+        justifyContent: "center",
+        minHeight: "100vh",
+        p: 3,
+      }}
+    >
+      <Paper
+        component="section"
+        variant="outlined"
+        sx={{
+          borderColor: systemThemes.colors.border,
+          borderRadius: systemThemes.radius.md,
+          boxShadow: "none",
+          maxWidth: 420,
+          p: 4,
+          width: "100%",
+        }}
+      >
         <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
           Login
         </Typography>
@@ -33,7 +53,12 @@ export default function LoginPage() {
           onSubmit={(event) => {
             event.preventDefault();
           }}
-          sx={loginStyles.form}
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 2,
+            mt: 3,
+          }}
         >
           <TextField
             fullWidth

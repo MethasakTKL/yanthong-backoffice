@@ -1,5 +1,5 @@
 import { Box, Paper, Typography } from "@mui/material";
-import { layoutStyles } from "./designSystem";
+import { systemThemes } from "./designSystem";
 
 const statusSummary = [
   {
@@ -29,8 +29,23 @@ export default function Home() {
   const total = statusSummary.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <Box sx={layoutStyles.page}>
-      <Box sx={layoutStyles.pageHeader}>
+    <Box
+      sx={{
+        bgcolor: systemThemes.colors.background,
+        display: "flex",
+        flexDirection: "column",
+        minHeight: systemThemes.layout.pageMinHeight,
+        width: "100%",
+      }}
+    >
+      <Box
+        sx={{
+          alignItems: "center",
+          display: "flex",
+          justifyContent: "space-between",
+          mb: 2,
+        }}
+      >
         <Box>
           <Typography variant="h5" component="h1" sx={{ fontWeight: 600 }}>
             สรุปรายการสั่งซื้อ
